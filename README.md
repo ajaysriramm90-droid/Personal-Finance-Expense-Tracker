@@ -1,8 +1,8 @@
-# Angular Full Stack 
-[![](https://github.com/AJAY/Angular-Full-Stack/workflows/Build/badge.svg)](https://github.com/AJAY/Angular-Full-Stack/actions?query=workflow%3ABuild) [![](https://github.com/AJAY/Angular-Full-Stack/workflows/Tests/badge.svg)](https://github.com/AJAY/Angular-Full-Stack/actions?query=workflow%3ATests)
+# Personal-Finance-Expense-Tracker
 
+Personal Finance & Expense Tracker is a full-stack TypeScript project that helps users manage income, expenses, and overall financial activity. It features a modern Angular frontend with a Node.js, Express, and MongoDB backend, allowing users to track transactions, monitor spending, and manage their accounts efficiently.
 
-Angular Full Stack is a project to easly get started with the latest Angular using a real backend and database. Whole stack is in TypeScript, from frontend to backend, giving you the advantage to code in one single language throughout the all stack.
+This project is built with Angular on the frontend and Express, Mongoose, and Node.js on the backend. Whole stack is in TypeScript, so the application uses one language across both client and server.
 
 This project uses the [MEAN stack](https://en.wikipedia.org/wiki/MEAN_(software_bundle)):
 * [**M**ongoose.js](http://www.mongoosejs.com) ([MongoDB](https://www.mongodb.com)): database
@@ -79,7 +79,6 @@ To get more help on the `angular-cli` use `ng --help` or go check out the [Angul
 * [AJAY](https://github.com/AJAY)
 
 ### Contributors
-<a href="https://github.com/AJAY/angular-full-stack/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=AJAY/angular-full-stack" />
+<a href="https://github.com/ajaysriramm90-droid/Personal-Finance-Expense-Tracker/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=ajaysriramm90-droid/Personal-Finance-Expense-Tracker" />
 </a>
-
