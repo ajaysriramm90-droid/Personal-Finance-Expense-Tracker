@@ -56,29 +56,3 @@ A window will automatically open at [localhost:4200](http://localhost:4200). Ang
 
 ## Preview
 ![Preview](https://raw.githubusercontent.com/AJAY/Angular-Full-Stack/master/demo.gif "Preview")
-
-## Please open an issue if
-* you have any suggestion to improve this project
-* you noticed any problem or error
-
-## Running tests
-Run `ng test` to execute the frontend unit tests via [Vitest](https://vitest.dev/).
-
-Run `npm run test:be` to execute the backend tests via [Jest](https://jestjs.io/) (it requires `mongod` already running).
-
-## Running linters
-Run `npm run lint` to execute [Angular ESLint](https://github.com/angular-eslint/angular-eslint), [HTML linting](https://github.com/htmlhint/HTMLHint).
-
-## Wiki
-To get more help about this project, [visit the official wiki](https://github.com/AJAY/Angular-Full-Stack/wiki).
-
-## Further help
-To get more help on the `angular-cli` use `ng --help` or go check out the [Angular-CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
-
-### Author
-* [AJAY](https://github.com/AJAY)
-
-### Contributors
-<a href="https://github.com/ajaysriramm90-droid/Personal-Finance-Expense-Tracker/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=ajaysriramm90-droid/Personal-Finance-Expense-Tracker" />
-</a>
