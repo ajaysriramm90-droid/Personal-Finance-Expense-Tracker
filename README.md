@@ -1,5 +1,5 @@
 # Angular Full Stack 
-[![](https://github.com/davideviolante/Angular-Full-Stack/workflows/Build/badge.svg)](https://github.com/DavideViolante/Angular-Full-Stack/actions?query=workflow%3ABuild) [![](https://github.com/davideviolante/Angular-Full-Stack/workflows/Tests/badge.svg)](https://github.com/DavideViolante/Angular-Full-Stack/actions?query=workflow%3ATests) [![Donate](https://img.shields.io/badge/paypal-donate-179BD7.svg)](https://www.paypal.me/dviolante)
+[![](https://github.com/AJAY/Angular-Full-Stack/workflows/Build/badge.svg)](https://github.com/AJAY/Angular-Full-Stack/actions?query=workflow%3ABuild) [![](https://github.com/AJAY/Angular-Full-Stack/workflows/Tests/badge.svg)](https://github.com/AJAY/Angular-Full-Stack/actions?query=workflow%3ATests)
 
 
 Angular Full Stack is a project to easly get started with the latest Angular using a real backend and database. Whole stack is in TypeScript, from frontend to backend, giving you the advantage to code in one single language throughout the all stack.
@@ -55,7 +55,7 @@ A window will automatically open at [localhost:4200](http://localhost:4200). Ang
 10. Tip: use [pm2](https://pm2.keymetrics.io/) to run the app instead of `npm start`, eg: `pm2 start dist/server/app.js`
 
 ## Preview
-![Preview](https://raw.githubusercontent.com/DavideViolante/Angular-Full-Stack/master/demo.gif "Preview")
+![Preview](https://raw.githubusercontent.com/AJAY/Angular-Full-Stack/master/demo.gif "Preview")
 
 ## Please open an issue if
 * you have any suggestion to improve this project
@@ -70,16 +70,16 @@ Run `npm run test:be` to execute the backend tests via [Jest](https://jestjs.io/
 Run `npm run lint` to execute [Angular ESLint](https://github.com/angular-eslint/angular-eslint), [HTML linting](https://github.com/htmlhint/HTMLHint).
 
 ## Wiki
-To get more help about this project, [visit the official wiki](https://github.com/DavideViolante/Angular-Full-Stack/wiki).
+To get more help about this project, [visit the official wiki](https://github.com/AJAY/Angular-Full-Stack/wiki).
 
 ## Further help
 To get more help on the `angular-cli` use `ng --help` or go check out the [Angular-CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
 
 ### Author
-* [Davide Violante](https://github.com/DavideViolante)
+* [AJAY](https://github.com/AJAY)
 
 ### Contributors
-<a href="https://github.com/davideviolante/angular-full-stack/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=davideviolante/angular-full-stack" />
+<a href="https://github.com/AJAY/angular-full-stack/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=AJAY/angular-full-stack" />
 </a>
 

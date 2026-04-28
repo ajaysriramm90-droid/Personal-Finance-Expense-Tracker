@@ -21,6 +21,9 @@
       <button class="btn btn-primary" type="submit" [disabled]="!loginForm.valid">
         <i class="fa fa-sign-in"></i> Login
       </button>
+      <button class="btn btn-danger mt-2 ml-2" type="button" [disabled]="!loginForm.valid" (click)="adminLogin()">
+        <i class="fa fa-user-secret"></i> Admin Login
+      </button>
     </form>
   </div>
 </div>

@@ -6,7 +6,6 @@ import { JwtModule } from '@auth0/angular-jwt';
 // Routes
 import { routes } from './app.routes';
 // Services
-import { CatService } from './services/cat.service';
 import { UserService } from './services/user.service';
 import { AuthService } from './services/auth.service';
 import { AuthGuardLogin } from './services/auth-guard-login.service';
@@ -20,7 +19,7 @@ export const appConfig: ApplicationConfig = {
       JwtModule.forRoot({
         config: {
           tokenGetter: () => localStorage.getItem('token'),
-          // allowedDomains: ['example.com'],
+          allowedDomains: ['localhost:3000', 'localhost:4200'],
           // disallowedRoutes: ['http://example.com/examplebadroute/'],
         },
       }),
@@ -29,7 +28,6 @@ export const appConfig: ApplicationConfig = {
     AuthService,
     AuthGuardLogin,
     AuthGuardAdmin,
-    CatService,
     UserService,
   ],
 };

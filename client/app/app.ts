@@ -14,7 +14,7 @@ export class App implements AfterViewChecked {
   auth = inject(AuthService);
   private changeDetector = inject(ChangeDetectorRef);
 
-  // This fixes: https://github.com/DavideViolante/Angular-Full-Stack/issues/105
+  // This fixes: https://github.com/AJAY/Angular-Full-Stack/issues/105
   ngAfterViewChecked(): void {
     this.changeDetector.detectChanges();
   }

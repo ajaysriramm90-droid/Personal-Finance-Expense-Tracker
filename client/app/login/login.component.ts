@@ -5,6 +5,7 @@ import { ReactiveFormsModule, UntypedFormBuilder, UntypedFormControl, UntypedFor
 
 import { AuthService } from '../services/auth.service';
 import { ToastComponent } from '../shared/toast/toast.component';
+import { ToastService } from '../shared/toast/toast.service';
 
 @Component({
   selector: 'app-login',
@@ -15,6 +16,7 @@ export class LoginComponent implements OnInit {
   private auth = inject(AuthService);
   private formBuilder = inject(UntypedFormBuilder);
   private router = inject(Router);
+  private toast = inject(ToastService);
 
   loginForm: UntypedFormGroup;
   email = new UntypedFormControl('', [
@@ -50,7 +52,19 @@ export class LoginComponent implements OnInit {
   }
 
   login(): void {
+    if (this.loginForm.value.email === 'admin@gmail.com') {
+      this.toast.setMessage('Use Admin Login button for admin access', 'danger');
+      return;
+    }
     this.auth.login(this.loginForm.value);
+  }
+
+  adminLogin(): void {
+    if (this.loginForm.value.email === 'admin@gmail.com') {
+      this.auth.login(this.loginForm.value);
+    } else {
+      this.toast.setMessage('Only admin can use this login', 'danger');
+    }
   }
 
 }

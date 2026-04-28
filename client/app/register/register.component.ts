@@ -36,16 +36,13 @@ export class RegisterComponent {
     Validators.required,
     Validators.minLength(6)
   ]);
-  role = new UntypedFormControl('', [
-    Validators.required
-  ]);
+
 
   constructor() {
     this.registerForm = this.formBuilder.group({
       username: this.username,
       email: this.email,
-      password: this.password,
-      role: this.role
+      password: this.password
     });
   }
 
@@ -62,7 +59,8 @@ export class RegisterComponent {
   }
 
   register(): void {
-    this.userService.register(this.registerForm.value).subscribe({
+    const payload = { ...this.registerForm.value, role: 'user' };
+    this.userService.register(payload).subscribe({
       next: () => {
         this.toast.setMessage('You successfully registered!', 'success');
         this.router.navigate(['/login']);

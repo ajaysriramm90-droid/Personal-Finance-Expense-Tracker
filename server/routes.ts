@@ -1,20 +1,21 @@
 import { Router, Application } from 'express';
 
-import CatCtrl from './controllers/cat';
+import TransactionCtrl from './controllers/transaction';
 import UserCtrl from './controllers/user';
+import { authMiddleware } from './middleware/auth';
 
 const setRoutes = (app: Application): void => {
   const router = Router();
-  const catCtrl = new CatCtrl();
+  const transactionCtrl = new TransactionCtrl();
   const userCtrl = new UserCtrl();
 
-  // Cats
-  router.route('/cats').get(catCtrl.getAll);
-  router.route('/cats/count').get(catCtrl.count);
-  router.route('/cat').post(catCtrl.insert);
-  router.route('/cat/:id').get(catCtrl.get);
-  router.route('/cat/:id').put(catCtrl.update);
-  router.route('/cat/:id').delete(catCtrl.delete);
+  // Transactions (Protected)
+  router.route('/transactions').get(authMiddleware, transactionCtrl.getAll);
+  router.route('/transactions/count').get(authMiddleware, transactionCtrl.count);
+  router.route('/transaction').post(authMiddleware, transactionCtrl.insert);
+  router.route('/transaction/:id').get(authMiddleware, transactionCtrl.get);
+  router.route('/transaction/:id').put(authMiddleware, transactionCtrl.update);
+  router.route('/transaction/:id').delete(authMiddleware, transactionCtrl.delete);
 
   // Users
   router.route('/login').post(userCtrl.login);
@@ -22,12 +23,12 @@ const setRoutes = (app: Application): void => {
   router.route('/users/count').get(userCtrl.count);
   router.route('/user').post(userCtrl.insert);
   router.route('/user/:id').get(userCtrl.get);
-  router.route('/user/:id').put(userCtrl.update);
+  router.route('/user/:id').put(authMiddleware, userCtrl.update);
   router.route('/user/:id').delete(userCtrl.delete);
 
   // Test routes
   if (process.env.NODE_ENV === 'test') {
-    router.route('/cats/delete').delete(catCtrl.deleteAll);
+    router.route('/transactions/delete').delete(transactionCtrl.deleteAll);
     router.route('/users/delete').delete(userCtrl.deleteAll);
   }
 

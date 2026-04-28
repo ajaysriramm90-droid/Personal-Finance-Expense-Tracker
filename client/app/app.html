@@ -14,9 +14,11 @@
           </a>
         </li>
         <li class="nav-item">
-          <a routerLink="/cats" class="nav-link" routerLinkActive="active">
-            <i class="fa fa-list"></i> Cats
-          </a>
+          @if (auth.loggedIn()) {
+            <a routerLink="/transactions" class="nav-link" routerLinkActive="active">
+              <i class="fa fa-list"></i> Transactions
+            </a>
+          }
         </li>
         <li class="nav-item">
           @if (!auth.loggedIn()) {

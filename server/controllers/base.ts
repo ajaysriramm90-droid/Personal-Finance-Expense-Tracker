@@ -31,6 +31,7 @@ abstract class BaseCtrl<T> {
       const obj = await new this.model(req.body).save();
       return res.status(201).json(obj);
     } catch (err) {
+      console.error('Insert error:', err);
       return res.status(400).json({ error: (err as Error).message });
     }
   };

@@ -6,8 +6,9 @@ process.env.NODE_ENV = 'test';
 import { app } from '../app';
 import { connectToMongo, disconnectMongo } from '../mongo';
 
-const newUser = { username: 'Dave', email: 'dave@example.com', role: 'user' };
+const newUser = { username: 'Dave', email: 'dave@example.com', password: 'password123', role: 'user' };
 let userId = '';
+let token = '';
 
 beforeAll(async () => {
   await connectToMongo();
@@ -31,18 +32,45 @@ describe('User tests', () => {
   });
   test('should create a new user', async () => {
     const res = await request(app).post('/api/user').send(newUser);
-    expect(res.statusCode).toBe(201);
-    expect(res.body).toMatchObject(newUser);
     userId = res.body._id;
+    expect(res.statusCode).toBe(201);
+    expect(res.body).toMatchObject({
+      email: newUser.email,
+      role: newUser.role,
+      username: newUser.username
+    });
   });
   test('should get a user by id', async () => {
     const res = await request(app).get(`/api/user/${userId}`);
     expect(res.statusCode).toBe(200);
-    expect(res.body).toMatchObject(newUser);
+    expect(res.body).toMatchObject({
+      email: newUser.email,
+      role: newUser.role,
+      username: newUser.username
+    });
+  });
+  test('should login a user', async () => {
+    const res = await request(app).post('/api/login').send({
+      email: newUser.email,
+      password: newUser.password
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.body.token).toBeTruthy();
+    token = res.body.token;
   });
   test('should update a user by id', async () => {
-    const res = await request(app).put(`/api/user/${userId}`).send({ username: 'Dave2' });
+    const res = await request(app)
+      .put(`/api/user/${userId}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ username: 'Dave2' });
     expect(res.statusCode).toBe(200);
+  });
+  test('should reject non-admin role escalation', async () => {
+    const res = await request(app)
+      .put(`/api/user/${userId}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ role: 'admin' });
+    expect(res.statusCode).toBe(403);
   });
   test('should delete a user by id', async () => {
     const res = await request(app).delete(`/api/user/${userId}`);

@@ -18,9 +18,24 @@ if (process.env.NODE_ENV !== 'test') {
 
 setRoutes(app);
 
+import User from './models/user';
+
 const main = async (): Promise<void> => {
   try {
     await connectToMongo();
+    // Ensure default admin exists
+    const adminExists = await User.findOne({ email: 'admin@gmail.com' });
+    if (!adminExists) {
+      const admin = new User({
+        username: 'admin',
+        email: 'admin@gmail.com',
+        password: 'admin@123',
+        role: 'admin'
+      });
+      await admin.save();
+      console.log('Default admin created');
+    }
+
     app.get('/*splat', (req, res) => {
       res.sendFile(pathJoin(__dirname, `../${feDir}/index.html`));
     });

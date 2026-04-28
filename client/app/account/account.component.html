@@ -23,17 +23,6 @@
             [ngModel]="user().email" (ngModelChange)="updateUserField('email', $event)"
             placeholder="Email" required>
         </div>
-        <div class="input-group">
-          <span class="input-group-text">
-            <i class="fa fa-black-tie"></i>
-          </span>
-          <select class="form-control" name="role"
-            [ngModel]="user().role" (ngModelChange)="updateUserField('role', $event)">
-            <option value="" disabled>Role</option>
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
-        </div>
         <button class="btn btn-primary" type="submit" [disabled]="!accountForm.form.valid">
           <i class="fa fa-save"></i> Save
         </button>

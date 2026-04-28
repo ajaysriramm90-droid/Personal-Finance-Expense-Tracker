@@ -1,0 +1,131 @@
+<app-loading [condition]="isLoading()"></app-loading>
+
+<app-toast></app-toast>
+
+@if (!isLoading()) {
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card text-white bg-success mb-3 shadow-sm">
+      <div class="card-header border-0 pb-0">Total Income</div>
+      <div class="card-body pt-1">
+        <h3 class="card-title">${{ totalIncome() | number:'1.2-2' }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-white bg-danger mb-3 shadow-sm">
+      <div class="card-header border-0 pb-0">Total Expenses</div>
+      <div class="card-body pt-1">
+        <h3 class="card-title">${{ totalExpense() | number:'1.2-2' }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-white bg-primary mb-3 shadow-sm">
+      <div class="card-header border-0 pb-0">Current Balance</div>
+      <div class="card-body pt-1">
+        <h3 class="card-title">${{ balance() | number:'1.2-2' }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+@if (!isLoading()) {
+<div class="card mb-3">
+  <h4 class="card-header d-flex justify-content-between align-items-center">
+    Recent Transactions
+    <span class="badge bg-secondary rounded-pill">{{ transactionsCount() }}</span>
+  </h4>
+  <div class="card-body p-0">
+    <table class="table table-hover table-striped mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Title</th>
+          <th>Amount</th>
+          <th>Category</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      @if (transactionsCount() === 0) {
+      <tbody>
+        <tr>
+          <td colspan="6" class="text-center py-4 text-muted">
+            There are no transactions in the DB. Add a new transaction below.
+          </td>
+        </tr>
+      </tbody>
+      }
+      @if (!isEditing()) {
+      <tbody>
+        @for (txn of transactions(); track txn._id ?? txn.title ?? $index) {
+        <tr>
+          <td>{{ txn.title }}</td>
+          <td [ngClass]="txn.type === 'income' ? 'text-success font-weight-bold' : 'text-danger font-weight-bold'">
+            {{ txn.type === 'income' ? '+' : '-' }}${{ txn.amount | number:'1.2-2' }}
+          </td>
+          <td><span class="badge bg-info text-dark">{{ txn.category }}</span></td>
+          <td>{{ txn.type | titlecase }}</td>
+          <td>{{ txn.date | date:'shortDate' }}</td>
+          <td class="text-end">
+            <button class="btn btn-sm btn-outline-primary me-2" (click)="enableEditing(txn)">
+              <i class="fa fa-pencil"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteTransaction(txn)">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+      }
+      @if (isEditing()) {
+      <tbody>
+        <tr>
+          <td colspan="6">
+            <form class="d-flex align-items-center flex-wrap gap-2 p-2" #form="ngForm" (ngSubmit)="editTransaction(transaction())">
+              <input class="form-control form-control-sm txn-input-auto" type="text" name="title"
+                     [ngModel]="transaction().title" (ngModelChange)="updateTransactionField('title', $event)" placeholder="Title" required>
+              
+              <input class="form-control form-control-sm txn-input-amount" type="number" name="amount"
+                     [ngModel]="transaction().amount" (ngModelChange)="updateTransactionField('amount', $event)" placeholder="Amount" step="0.01" required>
+              
+              <select class="form-select form-select-sm txn-input-auto" name="category"
+                      [ngModel]="transaction().category" (ngModelChange)="updateTransactionField('category', $event)" required>
+                <option value="Food">Food</option>
+                <option value="Rent">Rent</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <select class="form-select form-select-sm txn-input-auto" name="type"
+                      [ngModel]="transaction().type" (ngModelChange)="updateTransactionField('type', $event)" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+
+              <div class="ms-auto">
+                <button class="btn btn-sm btn-primary me-2" type="submit" [disabled]="!form.valid">
+                  <i class="fa fa-save"></i> Save
+                </button>
+                <button class="btn btn-sm btn-secondary" (click)="cancelEditing($event)">
+                  <i class="fa fa-times"></i> Cancel
+                </button>
+              </div>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+      }
+    </table>
+  </div>
+</div>
+}
+
+@if (!isEditing()) {
+  <app-add-transaction-form (addTransaction)="onTransactionAdded($event)"></app-add-transaction-form>
+}
