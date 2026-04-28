@@ -54,5 +54,4 @@ A window will automatically open at [localhost:4200](http://localhost:4200). Ang
 9. You can now visit the public IP of your AWS EC2 followed by the port, eg: `12.34.56.78:3000`
 10. Tip: use [pm2](https://pm2.keymetrics.io/) to run the app instead of `npm start`, eg: `pm2 start dist/server/app.js`
 
-## Preview
-![Preview](https://raw.githubusercontent.com/AJAY/Angular-Full-Stack/master/demo.gif "Preview")
+
